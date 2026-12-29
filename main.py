@@ -15,7 +15,7 @@ COLORS = {
     'text_light': '#FFFFFF'
 }
 
-API_KEY = os.getenv('WEATHER_API_KEY', 'd8c4ab6753ff8af8c82c04868f77401f')
+API_KEY = os.getenv('WEATHER_API_KEY')
 BASE_URL = "http://api.openweathermap.org/data/2.5/weather?"
 
 
@@ -132,6 +132,10 @@ def add_city():
     
     if not city_name:
         messagebox.showwarning("Warning", "Please enter a city name")
+        return
+    
+    if not API_KEY:
+        messagebox.showerror("Error", "WEATHER_API_KEY environment variable is not set")
         return
     
     weather_data = fetch_weather_data(city_name)
